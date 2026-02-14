@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Fun</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #a8edea, #fed6e3, #d299c2);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Container */
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(0,0,0,0.4);
+    margin-bottom: 20px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+#yes {
+    background: linear-gradient(45deg,#ff6b9d,#c44569);
+    color: white;
+}
+
+#no {
+    background: linear-gradient(45deg,#a8edea,#fed6e3);
+    color: #333;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Message */
+#message {
+    font-size: 1.5em;
+    color: #e74c3c;
+    margin-top: 15px;
+}
+
+/* Firework */
+.firework {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Bouncing background emojis */
+.bounce-emoji {
+    position: absolute;
+    font-size: 1.5em;
+    user-select: none;
+    pointer-events: none;
+    animation-name: bounce;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+@keyframes bounce {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    h1 { font-size: 2em; }
+    button { font-size: 1.2em; padding: 15px 25px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <div id="message"></div>
+</div>
+
+<script>
+// ---------- Bouncing background emojis ----------
+const emojis = ['💖','💗','💘','🌈','☁️','🌸','🦄','💋','💕','💓'];
+for(let i=0;i<50;i++){
+    const e = document.createElement('div');
+    e.classList.add('bounce-emoji');
+    e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = Math.random()*100 + 'vw';
+    e.style.top = Math.random()*100 + 'vh';
+    e.style.fontSize = (Math.random()*24+16) + 'px';
+    e.style.animationDuration = (2+Math.random()*4)+'s';
+    document.body.appendChild(e);
+}
+
+// ---------- Buttons ----------
+const yesButton = document.getElementById('yes');
+const noButton = document.getElementById('no');
+const message = document.getElementById('message');
+
+const sadMessages = [
+    "Aw 😢 Why not? 💔",
+    "Don't be sad! 🌸",
+    "I’m heartbroken... 💔",
+    "Please say yes 😭",
+    "This hurts 😢",
+    "I still love you 💖",
+    "Come on, don’t be mean 😔",
+    "I’ll wait forever... 💗",
+    "Feeling lonely... 😞",
+    "Why are you saying no? 💔",
+    "Oh no... 😢",
+    "Sadness hits 😭",
+    "Your no broke me 💔",
+    "I guess I'll cry... 😢",
+    "Still hoping... 💖",
+    "Say yes, pretty please 😘",
+    "Nooo 😭",
+    "You broke my heart 💔",
+    "So sad 😢",
+    "Keep trying! 💗",
+    "I’ll never give up 💖",
+    "Why so cruel? 😢",
+    "Heart feels heavy 💔",
+    "Sad vibes 😭",
+    "Please be nice 💖",
+    "I’m crushed 😢",
+    "You hurt me 💔",
+    "Feeling down... 😞",
+    "I love you anyway 💖",
+    "Your no makes me cry 😭"
+];
+
+let msgIndex = 0;
+
+// "No" button tapped
+noButton.addEventListener('click', () => {
+    message.textContent = sadMessages[msgIndex % sadMessages.length];
+    msgIndex++;
+});
+
+// "Yes" button tapped
+yesButton.addEventListener('click', () => {
+    message.textContent = "Yayy! Thank you baby girl ❤️";
+    document.querySelector('.buttons').style.display = 'none'; // Hide ALL buttons
+    spawnFireworks();
+});
+
+// ---------- Fireworks ----------
+function spawnFireworks(){
+    for(let i=0;i<30;i++){
+        const f = document.createElement('div');
+        f.classList.add('firework');
+        f.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+        f.style.left = (window.innerWidth/2 + (Math.random()-0.5)*200) + 'px';
+        f.style.top = (window.innerHeight/2 + (Math.random()-0.5)*200) + 'px';
+        f.style.width = f.style.height = (5+Math.random()*10) + 'px';
+        document.body.appendChild(f);
+
+        const dx = (Math.random()-0.5)*300;
+        const dy = (Math.random()-0.5)*300;
+        f.animate([
+            { transform: 'translate(0,0)', opacity:1 },
+            { transform: `translate(${dx}px,${dy}px)`, opacity:0 }
+        ], {
+            duration: 1000 + Math.random()*500,
+            easing: 'ease-out'
+        });
+
+        setTimeout(()=>f.remove(),1500);
+    }
+}
+</script>
+
+</body>
+</html>
